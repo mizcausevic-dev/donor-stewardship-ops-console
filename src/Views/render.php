@@ -23,8 +23,7 @@ function shell(string $active, string $title, string $eyebrow, string $hero, str
     $leadRecommendation = htmlspecialchars((string) $summary['leadRecommendation'], ENT_QUOTES);
     $rightCardsHtml = render_side_cards($rightCards);
     $nav = render_nav($active);
-    $productDepthHtml = render_product_depth();
-    $commonPatternHtml = render_common_pattern();
+    $canonical = 'https://stewardship.kineticgain.com' . ($active === '/' ? '/' : $active . '/');
 
     $safeTitle = htmlspecialchars($title, ENT_QUOTES);
     $safeEyebrow = htmlspecialchars($eyebrow, ENT_QUOTES);
@@ -38,21 +37,30 @@ function shell(string $active, string $title, string $eyebrow, string $hero, str
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{$safeTitle}</title>
+  <meta name="description" content="{$safeIntro}">
+  <link rel="canonical" href="{$canonical}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{$safeTitle}">
+  <meta property="og:url" content="{$canonical}">
   <style>
     :root{
       --bg:#070a0f; --panel:#0b1220; --panel2:#0a1426;
       --line:rgba(120,255,170,.18); --line2:rgba(120,255,170,.10);
-      --text:#e9f3ff; --muted:rgba(233,243,255,.72); --muted2:rgba(233,243,255,.55);
+      --text:#e9f3ff; --muted:rgba(233,243,255,.72); --muted2:rgba(233,243,255,.68);
       --bert:#37ff8b; --bert2:#19c7ff;
       --warn:#ffcc66; --bad:#ff5c7a; --good:#37ff8b; --plum:#b88cff;
       --shadow: 0 18px 60px rgba(0,0,0,.55);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
     }
-    *{box-sizing:border-box} html,body{height:100%}
+    *{box-sizing:border-box} html,body{height:100%} html{background-color:var(--bg)}
+    .sample-note{border:1px solid var(--warn);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.45;margin:0 0 18px}
+    .herorow>*,.board>*,.kpis>*{min-width:0} .hero h1,.kpi .v,code{overflow-wrap:anywhere}
+    @media (max-width:900px){.ttbl{display:block;overflow-x:auto}}
     body{
-      margin:0; font-family:var(--sans); color:var(--text);
-      background:
+      margin:0; font-family:var(--sans); color:var(--text); background-color:var(--bg);
+      background-image:
         radial-gradient(1200px 600px at 20% -10%, rgba(55,255,139,.18), transparent 60%),
         radial-gradient(900px 520px at 90% 0%, rgba(25,199,255,.16), transparent 55%),
         radial-gradient(1000px 600px at 50% 110%, rgba(55,255,139,.10), transparent 60%),
@@ -188,12 +196,11 @@ function shell(string $active, string $title, string $eyebrow, string $hero, str
         <div>Acknowledgments · pledge posture · stewardship evidence</div>
       </div>
     </div>
+    <p class="sample-note"><strong>Synthetic sample data.</strong> Donor names, owners, statuses, counts and recommendations are invented for demonstration. They describe no real donor or organization.</p>
     <div class="herorow">
       <section class="hero">
         <div class="chiprow">
           <span class="meta-chip">{$safeEyebrow}</span>
-          <span class="meta-chip">CNAME · stewardship.kineticgain.com</span>
-          <span class="meta-chip">PHP + static Pages bundle</span>
         </div>
         <h1>{$safeHero}</h1>
         <p>{$safeIntro}</p>
@@ -218,99 +225,15 @@ function shell(string $active, string $title, string $eyebrow, string $hero, str
         <div class="kpi white"><div class="v mono">{$operatorPosture}</div><div class="lbl">Operator posture</div><div class="h">Donor trust treated like an operating system, not just a CRM reminder list.</div></div>
       </div>
     </section>
-    {$productDepthHtml}
-    {$commonPatternHtml}
     {$body}
     <footer>
       <div>donor-stewardship-ops-console · AGPL-3.0-or-later · synthetic demonstration data only</div>
-      <div><a href="https://github.com/mizcausevic-dev/donor-stewardship-ops-console">GitHub</a> · <a href="https://portfolio.kineticgain.com/">Portfolio</a> · <a href="https://suite.kineticgain.com/">Suite</a> · <a href="https://kineticgain.com/">Kinetic Gain</a></div>
+      <div><a href="https://github.com/mizcausevic-dev/donor-stewardship-ops-console">GitHub</a> · <a href="https://portfolio.kineticgain.com/">Portfolio</a> · <a href="https://suite.kineticgain.com/">Suite</a> · <a href="https://kineticgain.com/">Kinetic Gain</a> · <a href="https://kineticgain.com/contact/">Contact us</a></div>
       <div>Routes: / · /donor-lane · /stewardship-queue · /pledge-posture · /verification · /docs</div>
     </footer>
   </div>
 </body>
 </html>
-HTML;
-}
-
-function render_product_depth(): string
-{
-    return <<<HTML
-<section class="section">
-  <div class="sh"><h2>Product depth</h2><div class="note">why this is more than a stewardship dashboard</div></div>
-  <div class="board" style="margin-bottom:14px">
-    <article class="pcard">
-      <div class="ptop"><div class="pnum">01</div><div class="ppri">Product</div></div>
-      <h3>Donor Stewardship Ops Console turns relationship risk into an operating lane.</h3>
-      <p class="pdesc">It gives nonprofit, foundation, development, and executive teams one review surface for donor promises, acknowledgment state, pledge posture, and next follow-up action.</p>
-      <ul class="check">
-        <li>Non-technical leaders can see which donor packets are safe to advance.</li>
-        <li>Technical and ops reviewers can see the data model, API shape, proof artifacts, and release gates.</li>
-      </ul>
-    </article>
-    <article class="pcard">
-      <div class="ptop"><div class="pnum">02</div><div class="ppri">Common pattern</div></div>
-      <h3>What this has in common with the Kinetic Gain repo family.</h3>
-      <p class="pdesc">The repo converts a messy operational problem into a named control plane with UI routes, API payloads, validation checks, static proof, and an executive-readable narrative.</p>
-      <ul class="check">
-        <li>Same pattern: surface the risk, assign an owner, attach proof, and make the next move obvious.</li>
-        <li>Built as a public proof surface without exposing private donor, CRM, or finance data.</li>
-      </ul>
-    </article>
-  </div>
-  <div class="depth-grid">
-    <div class="depth-card">
-      <div class="kicker">SaaS GTM analyst</div>
-      <h3>Positioned around donor trust and campaign velocity.</h3>
-      <p>The page explains how better stewardship control reduces rework, avoids awkward donor touchpoints, and protects campaign confidence before board or executive review.</p>
-    </div>
-    <div class="depth-card">
-      <div class="kicker">Value architect</div>
-      <h3>Value is tied to risk avoided, not screen count.</h3>
-      <p>The evidence model shows where stale pledge notes, delayed acknowledgments, and owner ambiguity create visible operating drag.</p>
-    </div>
-    <div class="depth-card">
-      <div class="kicker">Product marketing</div>
-      <h3>Clear buyer language for non-technical readers.</h3>
-      <p>Development, finance, executive giving, and campaign teams can understand what the surface does without reading source code.</p>
-    </div>
-    <div class="depth-card">
-      <div class="kicker">Technical proof</div>
-      <h3>Routes, payloads, docs, and screenshots back the claim.</h3>
-      <p>The repo ships validation commands, WordPress plugin hooks, prerendered pages, JSON endpoints, screenshots, sitemap, and documentation.</p>
-    </div>
-  </div>
-</section>
-HTML;
-}
-
-function render_common_pattern(): string
-{
-    return <<<HTML
-<section class="section">
-  <div class="sh"><h2>What these repos have in common</h2><div class="note">risk · owner · proof · next action</div></div>
-  <div class="depth-grid">
-    <div class="depth-card">
-      <div class="kicker">Risk surface</div>
-      <h3>Name the operating ambiguity.</h3>
-      <p>Each Kinetic Gain repo turns a vague coordination problem into an explicit lane that buyers, operators, and technical reviewers can inspect.</p>
-    </div>
-    <div class="depth-card">
-      <div class="kicker">Evidence packet</div>
-      <h3>Attach proof instead of relying on claims.</h3>
-      <p>The public artifact includes UI routes, JSON shape, validation commands, screenshots, docs, and synthetic data boundaries.</p>
-    </div>
-    <div class="depth-card">
-      <div class="kicker">Decision path</div>
-      <h3>Make the next move clear.</h3>
-      <p>The surface ties every issue to an owner, status, decision gate, and recommended action rather than leaving the reader with generic product copy.</p>
-    </div>
-    <div class="depth-card">
-      <div class="kicker">GTM narrative</div>
-      <h3>Connect product value to executive language.</h3>
-      <p>The page works for non-technical buyers, technical reviewers, SEO crawlers, and diligence readers because the same story is backed by inspectable implementation assets.</p>
-    </div>
-  </div>
-</section>
 HTML;
 }
 
@@ -428,7 +351,7 @@ HTML;
 </section>
 <section class="section">
   <div class="sh"><h2>Evidence model</h2><div class="note">what the lane proves</div></div>
-  <table class="ttbl">
+  <table class="ttbl" tabindex="0">
     <thead><tr><th>Signal</th><th>Owner</th><th>Required proof</th><th>Decision supported</th></tr></thead>
     <tbody>
       <tr><td><b>Acknowledgment freshness</b></td><td>Development operations</td><td>Sent date, message owner, donor-facing note, and follow-up window.</td><td>Whether a donor lane is safe for leadership outreach.</td></tr>
@@ -482,7 +405,7 @@ HTML;
     $body = <<<HTML
 <section class="section">
   <div class="sh"><h2>Donor lane</h2><div class="note">stewardship-by-stewardship review posture</div></div>
-  <table class="ttbl">
+  <table class="ttbl" tabindex="0">
     <thead>
       <tr>
         <th>Donor lane</th><th>Stewardship packet</th><th>Status</th><th>Owner</th><th>Risk</th><th>Next action</th>
@@ -681,8 +604,7 @@ HTML;
         'The docs route explains why the plugin exists, how the public control plane is shaped, and where the machine-readable stewardship snapshot fits into the broader Kinetic Gain stack.',
         $body,
         [
-            ['label' => 'Language atlas', 'title' => 'PHP / WordPress surface', 'body' => 'This expands the language atlas with a WordPress-native donor stewardship control plane.'],
-            ['label' => 'Deploy', 'title' => 'Static Pages + plugin repo', 'body' => 'Local PHP routes validate the operator lane, while the prerendered bundle powers the public demo.'],
+            ['label' => 'Plugin', 'title' => 'PHP / WordPress surface', 'body' => 'A WordPress-native donor stewardship control plane.'],
             ['label' => 'Embedded tie-back', 'title' => 'Governed nonprofit growth', 'body' => 'The same primitive can power donor trust and stewardship governance for foundations and nonprofit teams.'],
         ]
     );
